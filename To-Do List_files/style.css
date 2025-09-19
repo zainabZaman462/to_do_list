@@ -1,0 +1,268 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #b78686;
+}
+
+.container {
+    max-width: 600px;
+    height: auto; /* Adjusted height */
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column; /* Column direction */
+    margin-bottom: 20px;
+}
+
+.input-section > * {
+    margin-bottom: 10px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #5cb85c;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    /* margin-left: 10px; */ /* Removed margin */
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.task-category,
+.task-priority,
+.task-due-date {
+    margin-left: 10px;
+    font-size: 0.8em;
+    color: #777;
+}
+
+.filter-section {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.filter-section button {
+    padding: 8px 16px;
+    border: none;
+    background-color: #337ab7;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background-color: #286090;
+}
+
+.delete-btn {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #c9302c;
+}
+
+/* Responsive Layout */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    input[type="text"],
+    select,
+    button {
+        margin-bottom: 10px;
+        margin-left: 0;
+    }
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .filter-section button {
+        margin-bottom: 10px;
+    }
+}
+
+/* Clean Input Fields */
+input[type="text"],
+select,
+input[type="date"] {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+input[type="date"]:focus {
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    border-color: #5cb85c;
+}
+
+/* Task List Styling */
+li {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+li:hover {
+    background-color: #f9f9f9;
+    transform: scale(1.02);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Task Buttons */
+.edit-btn,
+.delete-btn {
+    background-color: #337ab7;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-btn:hover {
+    background-color: #5cb85c;
+    color: white;
+    transform: scale(1.1);
+}
+
+.delete-btn:hover {
+    background-color: #d9534f;
+    color: white;
+    transform: scale(1.1);
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+}
+
+.priority-filter {
+    position: relative;
+    display: inline-block;
+}
+
+.priority-options {
+    display: none;
+    position: absolute;
+    background-color: #b65858;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 8px 0;
+    z-index: 1;
+}
+
+.priority-options button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.priority-options button:hover {
+    background-color: #923939;
+}
+
+.category-filter {
+    position: relative;
+    display: inline-block;
+}
+
+.category-options {
+    display: none;
+    position: absolute;
+    background-color: #974848;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 8px 0;
+    z-index: 1;
+}
+
+.category-options button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #923939;
+    text-align: left;
+    cursor: pointer;
+}
+
+.category-options button:hover {
+    background-color: #974848;
+}
+
+li[draggable="true"] {
+    cursor: move;
+}
+
+li:hover {
+    background-color: #8f5656;
+}

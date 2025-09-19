@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)file:///D:/HTML/index/.vscode/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="./To-Do List_files/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Add a task...">
+            <select id="categoryInput">
+                <option value="default" disabled="" selected="">Category</option>
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+                <option value="other">Other</option>
+            </select><hr>
+            <select id="priorityInput">
+                <option value="default" disabled="" selected="">Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select><hr>
+            <input type="date" id="dueDateInput" placeholder="Due Date"><br>
+            <button id="addTaskBtn">Add</button>
+        </div><hr>
+        <div class="filter-section">
+            <button id="showAllBtn">Show All</button>
+            <button id="showCompletedBtn">Show Completed</button>
+            <div class="priority-filter">
+                <button id="showHighPriorityBtn">Show Priority</button>
+                <div class="priority-options" style="display: none;">
+                    <button data-filter="all">Show All</button>
+                    <button data-filter="completed">Show Completed</button>
+                    <button data-filter="high">Show High Priority</button>
+                    <button data-filter="medium">Show Medium Priority</button>
+                    <button data-filter="low">Show Low Priority</button>
+                </div>
+            </div>
+            <div class="category-filter">
+                <button id="showCategoryBtn">Show Category</button>
+                <div class="category-options" style="display: block;">
+                    <button data-filter="all">Show All</button>
+                    <button data-filter="work">Show Work</button>
+                    <button data-filter="personal">Show Personal</button>
+                    <button data-filter="other">Show Other</button>
+                </div>
+            </div>
+        </div>
+        <ul id="taskList"><li data-category="work" data-priority="medium" data-due-date="2025-05-31" data-index="0" draggable="true">
+                <input type="checkbox" class="task-completed" checked="">
+                <span class="task-text completed">resting</span>
+                <span class="task-category">Category: work</span>
+                <span class="task-priority">Priority: medium</span>
+                <span class="task-due-date">Due Date: 2025-05-31</span>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+                <button class="complete-btn" style="display: none">Complete</button>
+                <button class="perm-delete-btn">Permanently Delete</button>
+            </li><li data-category="other" data-priority="low" data-due-date="2025-05-16" data-index="1" draggable="true">
+                <input type="checkbox" class="task-completed">
+                <span class="task-text ">bathing</span>
+                <span class="task-category">Category: other</span>
+                <span class="task-priority">Priority: low</span>
+                <span class="task-due-date">Due Date: 2025-05-16</span>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+                <button class="complete-btn" style="display: inline-block">Complete</button>
+                
+            </li><li data-category="personal" data-priority="high" data-due-date="2025-05-29" data-index="2" draggable="true">
+                <input type="checkbox" class="task-completed">
+                <span class="task-text ">dishing</span>
+                <span class="task-category">Category: personal</span>
+                <span class="task-priority">Priority: high</span>
+                <span class="task-due-date">Due Date: 2025-05-29</span>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+                <button class="complete-btn" style="display: inline-block">Complete</button>
+                
+            </li></ul>
+    </div><hr>
+    <script src="./To-Do List_files/script.js"></script>
+
+
+</body></html>
